@@ -1,3 +1,39 @@
+# Intraday trend sensitivity
+
+[Analysis](study.py) · [Tests](test_study.py) · [Original work](Starter_Code/machine_learning_trading_bot.ipynb)
+
+Measure how delayed moving-average signals respond to turnover costs on the supplied emerging-market bars.
+
+## What the results show
+
+The 5/30-bar crossover completed 196 fills and returned −6.69% after modeled costs. The underlying asset returned 34.19% over the same observations. This is a useful negative result for a trend strategy.
+
+## Explore the results
+
+Open `docs/index.html` in a browser after cloning. Choose a metric, filter rows by label and export the displayed data as CSV. The report works offline.
+
+To rebuild the report and run its tests from this directory, use Python 3.10+ with the standard library.
+
+```sh
+python3 study.py
+python3 -m unittest -v test_study
+```
+
+## Method and limits
+
+Hold the asset for the next bar when the prior fast average exceeds the slow average. All variants start after 100 bars. Charge 10 basis points per entry or exit including terminal liquidation. Intervals vary, so exposure is expressed as a fraction of bars.
+
+**Data source** — Starter_Code/Resources/emerging_markets_ohlcv.csv, in source order.
+
+## Project history
+
+This analysis extends the original coursework. The tests cover the new analysis and its documented fixtures. Legacy notebooks and integrations may require their original environment.
+
+The original notebook is available through the link above for inspection without execution.
+
+<details>
+<summary>Original project notes and credits</summary>
+
 # Machine Learning Trading Bot - Optional
 
 ![Decorative image.](Images/15-challenge-image.png)
@@ -177,3 +213,5 @@ In the previous sections, you updated your `README.md` file with your conclusion
 ---
 
 © 2021 Trilogy Education Services, a 2U, Inc. brand. All Rights Reserved.
+
+</details>
